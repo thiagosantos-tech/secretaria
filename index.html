@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="robots" content="noindex, nofollow">
+    <title>EREF Iva Ferreira · Sistema Integrado</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231e3a8a'/><text x='32' y='43' font-family='Arial' font-weight='900' font-size='28' fill='%23fbbf24' text-anchor='middle'>IF</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="modulepreload" href="js/app.js">
+</head>
+<body data-modulo="login">
+
+<!-- Carregamento inicial -->
+<div id="carregando-app" class="tela-cheia">
+    <div class="carregando"><div class="girando"></div><p>Carregando o sistema...</p></div>
+</div>
+
+<!-- ============================ LOGIN ============================ -->
+<div id="tela-login" class="login" hidden>
+    <section class="login-apresentacao">
+        <div class="login-marca"><span class="logo">IF</span><div><strong>EREF Iva Ferreira</strong><small>Sistema Integrado</small></div></div>
+        <h1>Toda a escola<br><span>em um só lugar</span></h1>
+        <p>Secretaria, Coordenação Pedagógica e Biblioteca integradas em um único sistema, com um só login.</p>
+        <ul class="login-setores">
+            <li><span class="ls ls-secretaria">🗂️</span><div><strong>Secretaria</strong><small>Ofícios, protocolo, transferências e documentos</small></div></li>
+            <li><span class="ls ls-pedagogico">🎓</span><div><strong>Pedagógico</strong><small>Ocorrências, diário e saídas antecipadas</small></div></li>
+            <li><span class="ls ls-biblioteca">📚</span><div><strong>Biblioteca</strong><small>Acervo, empréstimos e devoluções</small></div></li>
+        </ul>
+        <small class="login-copy">© EREF Iva Ferreira · Pernambuco - PE · Acesso restrito</small>
+    </section>
+    <section class="login-formulario">
+        <form id="login-form" novalidate>
+            <div class="login-cadeado"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h2>Bem-vindo(a)!</h2>
+            <p class="login-sub">Entre com seu usuário para acessar o sistema.</p>
+            <label for="login-usuario">Usuário</label>
+            <input id="login-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seu.usuario" required>
+            <label for="login-senha">Senha</label>
+            <div class="senha">
+                <input id="login-senha" name="senha" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                <button type="button" id="ver-senha" class="btn-icone" aria-label="Mostrar ou ocultar senha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+            <p id="login-erro" class="form-erro" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primario btn-grande"><span>Entrar no sistema</span></button>
+            <p class="login-rodape">Use o mesmo usuário e senha dos sistemas antigos.</p>
+        </form>
+    </section>
+</div>
+
+<!-- ============================ SISTEMA ============================ -->
+<div id="app" hidden>
+    <header class="topo">
+        <button type="button" id="btn-menu" class="btn-icone menu-mobile" aria-label="Abrir menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a class="marca" href="#/inicio" aria-label="Ir para o início">
+            <span class="logo">IF</span>
+            <span class="marca-texto"><strong>EREF Iva Ferreira</strong><small>Sistema Integrado</small></span>
+        </a>
+        <nav id="abas" class="abas" role="tablist" aria-label="Setores da escola"></nav>
+        <div class="busca-global">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="busca-global" type="search" placeholder="Buscar em todo o sistema..." title="Atalho: tecla /" autocomplete="off" aria-label="Buscar em todo o sistema">
+            <div id="resultados-busca" class="resultados-busca" hidden></div>
+        </div>
+    </header>
+    <div class="corpo">
+        <aside id="menu-lateral" class="menu-lateral" aria-label="Menu do setor"></aside>
+        <div id="fundo-menu" class="fundo-menu"></div>
+        <main id="conteudo" class="conteudo"></main>
+    </div>
+</div>
+
+<datalist id="dl-turmas"></datalist>
+<datalist id="dl-categorias">
+    <option value="Paradidático"><option value="Literatura"><option value="Literatura Infantojuvenil">
+    <option value="Didático"><option value="Referência"><option value="Geral">
+</datalist>
+
+<script>
+    // Se o sistema não carregar (sem internet ou bloqueio), mostra um aviso em vez de ficar girando para sempre.
+    setTimeout(function () {
+        var c = document.getElementById('carregando-app');
+        if (c) c.innerHTML = '<div class="carregando"><p><strong>Não foi possível carregar o sistema.</strong><br>Verifique a conexão com a internet e recarregue a página.</p><button class="btn btn-primario" onclick="location.reload()">Recarregar</button></div>';
+    }, 15000);
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
